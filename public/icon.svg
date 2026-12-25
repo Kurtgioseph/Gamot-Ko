@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="55%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="pillShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Square Icon Background -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)" />
+
+  <!-- Subtle inner highlight -->
+  <rect x="16" y="16" width="480" height="480" rx="102" stroke="white" stroke-opacity="0.18" stroke-width="6" />
+
+  <!-- Open Dictionary Book -->
+  <!-- Left Page -->
+  <path
+    d="M104 166C104 150 117 138 133 139C177 142 222 156 256 184V362C222 336 177 322 133 320C117 319 104 307 104 291V166Z"
+    fill="white"
+    fill-opacity="0.96"
+  />
+  <!-- Right Page -->
+  <path
+    d="M408 166C408 150 395 138 379 139C335 142 290 156 256 184V362C290 336 335 322 379 320C395 319 408 307 408 291V166Z"
+    fill="white"
+    fill-opacity="0.96"
+  />
+
+  <!-- Book spine divider -->
+  <line x1="256" y1="182" x2="256" y2="362" stroke="#0284C7" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Bookmark Ribbon -->
+  <path d="M294 166H334V242L314 226L294 242V166Z" fill="#0EA5E9" />
+
+  <!-- Text lines on left page -->
+  <line x1="138" y1="204" x2="218" y2="214" stroke="#93C5FD" stroke-width="10" stroke-linecap="round" />
+  <line x1="138" y1="238" x2="218" y2="248" stroke="#93C5FD" stroke-width="10" stroke-linecap="round" />
+  <line x1="138" y1="272" x2="196" y2="279" stroke="#BFDBFE" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Tilted Pill Capsule Emblem resting over center-bottom -->
+  <g transform="translate(318 286) rotate(-35)">
+    <rect x="-56" y="-26" width="112" height="52" rx="26" fill="#1E40AF" stroke="white" stroke-width="10" />
+    <path d="M0 -21H30C41.6 -21 51 -11.6 51 0C51 11.6 41.6 21 30 21H0V-21Z" fill="url(#pillShade)" />
+    <line x1="0" y1="-22" x2="0" y2="22" stroke="white" stroke-width="6" />
+  </g>
+</svg>
