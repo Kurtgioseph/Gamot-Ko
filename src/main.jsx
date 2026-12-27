@@ -10,13 +10,14 @@ import App from './App.jsx';
 // Register Service Worker only in production so `npm run dev` never serves stale cached UI
 if ('serviceWorker' in navigator) {
   if (import.meta.env.PROD) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker
-        .register('./sw.js')
-        .catch((err) => {
-          console.warn('Service worker registration skipped:', err);
-        });
-    });
+    navigator.serviceWorker
+      .register('./sw.js', { scope: './' })
+      .then((reg) => {
+        reg.update().catch(() => {});
+      })
+      .catch((err) => {
+        console.warn('Service worker registration skipped:', err);
+      });
   } else {
     navigator.serviceWorker.getRegistrations().then((registrations) => {
       registrations.forEach((reg) => reg.unregister());
