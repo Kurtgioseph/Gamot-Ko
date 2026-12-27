@@ -36,8 +36,49 @@ All medicine photographs in `public/medicines/` are sourced from Wikimedia Commo
 | `salbutamol-inhaler` | [File:Ventolin 2mg.JPG](https://commons.wikimedia.org/wiki/File:Ventolin_2mg.JPG) | CC BY-SA 3.0 | Kristoferb at en.wikipedia |
 | `cefalexin-500` | [File:A course of green cefalexin pills.jpg](https://commons.wikimedia.org/wiki/File:A_course_of_green_cefalexin_pills.jpg) | CC BY-SA 3.0 | Sage Ross |
 | `hydrocortisone-cream` | [File:Cortisol for injection.jpg](https://commons.wikimedia.org/wiki/File:Cortisol_for_injection.jpg) | CC BY-SA 3.0 | LHcheM |
-| `eyedrops-mo` | [File:Eye drop.jpg](https://commons.wikimedia.org/wiki/File:Eye_drop.jpg) | CC BY 2.0 | "Applying Eye Drops" by National Eye Institute (licensed under CC BY 2 |
+| `eyedrops-mo` | [File:Eye drop.jpg](https://commons.wikimedia.org/wiki/File:Eye_drop.jpg) | CC BY 2.0 | "Applying Eye Drops" by National Eye Institute licensed under CC BY 2 |
 | `vitamin-c-500` | [File:Albert Szent-Györgyi.jpg](https://commons.wikimedia.org/wiki/File:Albert_Szent-Gy%C3%B6rgyi.jpg) | Public domain | J.W. McGuire |
 | `vitamin-b-complex` | [File:Alexander Todd Nobel.jpg](https://commons.wikimedia.org/wiki/File:Alexander_Todd_Nobel.jpg) | Public domain | Unknown authorUnknown author |
 | `ferrous-folic` | [File:Iron(II)-sulfate-heptahydrate-sample.jpg](https://commons.wikimedia.org/wiki/File:Iron(II)-sulfate-heptahydrate-sample.jpg) | Public domain | Benjah-bmm27 |
 | `multivitamins-iron` | [File:B vitamin supplement tablets.jpg](https://commons.wikimedia.org/wiki/File:B_vitamin_supplement_tablets.jpg) | CC BY-SA 3.0 | Ragesoss |
+
+| `fexofenadine-120` | [File:AllegraFX.jpg](https://commons.wikimedia.org/wiki/File:AllegraFX.jpg) | CC BY-SA 3.0 | Hanabishi |
+| `desloratadine-5` | [File:Aerius 2,5 mg tbl.jpg](https://commons.wikimedia.org/wiki/File:Aerius_2,5_mg_tbl.jpg) | CC BY-SA 4.0 | Tomino de WS |
+| `bilastine-20` | [File:Bilanoa tablets available in Japan.jpg](https://commons.wikimedia.org/wiki/File:Bilanoa_tablets_available_in_Japan.jpg) | CC BY-SA 4.0 | Zohang Yuriy |
+| `hydroxyzine-25` | [File:Spilled Hydroxyzine tablets.jpg](https://commons.wikimedia.org/wiki/File:Spilled_Hydroxyzine_tablets.jpg) | CC BY 4.0 | Candeadly |
+| `irbesartan-150` | [File:Converide 150-12,5 mg tbl.jpg](https://commons.wikimedia.org/wiki/File:Converide_150-12,5_mg_tbl.jpg) | CC BY-SA 4.0 | Tomino de WS |
+| `olmesartan-20` | [File:Olmetec recto.jpg](https://commons.wikimedia.org/wiki/File:Olmetec_recto.jpg) | CC BY-SA 3.0 | Lionel Allorge |
+| `valsartan-80` | [File:Diovan 160 mg.jpg](https://commons.wikimedia.org/wiki/File:Diovan_160_mg.jpg) | CC BY-SA 1.0 | George Shuklin |
+| `metoprolol-50` | [File:Betaloc ZOK.jpg](https://commons.wikimedia.org/wiki/File:Betaloc_ZOK.jpg) | CC BY 4.0 | Mvejr |
+| `bisoprolol-5` | [File:000859lg Zebeta 5 MG Oral Tablet.jpg](https://commons.wikimedia.org/wiki/File:000859lg_Zebeta_5_MG_Oral_Tablet.jpg) | Public domain | Unknown NLM photographer |
+| `salbutamol-nebule` | [File:Salbutamol nebules for inhalation.jpg](https://commons.wikimedia.org/wiki/File:Salbutamol_nebules_for_inhalation.jpg) | CC BY-SA 4.0 | Whispyhistory |
+| `ipratropium-salbutamol-nebule` | [File:Brevas-IMG 2295.JPG](https://commons.wikimedia.org/wiki/File:Brevas-IMG_2295.JPG) | CC BY-SA 4.0 | El Pantera |
+| `budesonide-formoterol` | [File:Symbicort image.jpg](https://commons.wikimedia.org/wiki/File:Symbicort_image.jpg) | Public domain | One Salient Oversight at English Wikipedia |
+| `fluticasone-salmeterol` | [File:Seretide.jpg](https://commons.wikimedia.org/wiki/File:Seretide.jpg) | Public domain | Unknown |
+| `salbutamol-tablet` | [File:Ventolin 2mg.JPG](https://commons.wikimedia.org/wiki/File:Ventolin_2mg.JPG) | CC BY-SA 3.0 | Kristoferb at en.wikipedia |
+| `doxofylline-400` | [File:Cylmin 100mg by Tsuruhara.jpg](https://commons.wikimedia.org/wiki/File:Cylmin_100mg_by_Tsuruhara.jpg) | Public domain | Uploader; Vantey |
+| `clotrimazole-cream` | [File:Europharm Lab Clotrimazole Cream Antimycotic Drug.jpg](https://commons.wikimedia.org/wiki/File:Europharm_Lab_Clotrimazole_Cream_Antimycotic_Drug.jpg) | CC BY-SA 3.0 | Watswang |
+| `calamine-lotion` | [File:Apothecary Bottle for Calamine Lotion from Park Avenue Phamacy in St. Louis - DPLA - 466e41e70392824213c76685cd9cc081.jpg](https://commons.wikimedia.org/wiki/File:Apothecary_Bottle_for_Calamine_Lotion_from_Park_Avenue_Phamacy_in_St._Louis_-_DPLA_-_466e41e70392824213c76685cd9cc081.jpg) | Public domain | Brockway Glass Company |
+| `zinc-oxide-ointment` | [File:Zinksalbe-Tube.jpg](https://commons.wikimedia.org/wiki/File:Zinksalbe-Tube.jpg) | CC BY-SA 3.0 | Reiserfs |
+| `mometasone-cream` | [File:Momate.jpg](https://commons.wikimedia.org/wiki/File:Momate.jpg) | CC BY-SA 3.0 | Kristoferb (talk) / Kristoferb at English Wikipedia |
+| `hydrogen-peroxide` | [File:Hydrogen Peroxide Bottle.jpg](https://commons.wikimedia.org/wiki/File:Hydrogen_Peroxide_Bottle.jpg) | CC BY-SA 4.0 | ThatOneEli |
+| `levocetirizine-5` | [File:Zenaro 5 mg tbl.jpg](https://commons.wikimedia.org/wiki/File:Zenaro_5_mg_tbl.jpg) | CC BY-SA 4.0 | Tomino de WS |
+| `chlorphenamine-4` | [File:Clorfenamina.jpg](https://commons.wikimedia.org/wiki/File:Clorfenamina.jpg) | CC BY-SA 3.0 | Shartz2 |
+| `fluticasone-nasal` | [File:Flonase.jpg](https://commons.wikimedia.org/wiki/File:Flonase.jpg) | CC BY-SA 4.0 | Iamreallygoodatcheckers |
+| `telmisartan-40` | [File:Telmisartan-ratiopharm 80 mg tbl.jpg](https://commons.wikimedia.org/wiki/File:Telmisartan-ratiopharm_80_mg_tbl.jpg) | CC BY-SA 4.0 | Tomino de WS |
+| `losartan-hctz` | [File:000771lg Cozaar 100 MG Oral Tablet.jpg](https://commons.wikimedia.org/wiki/File:000771lg_Cozaar_100_MG_Oral_Tablet.jpg) | Public domain | Unknown NLM photographer |
+| `fusidic-acid-cream` | [File:Fucidin irlandes distr andromaco.jpg](https://commons.wikimedia.org/wiki/File:Fucidin_irlandes_distr_andromaco.jpg) | CC BY-SA 3.0 | Penarc |
+| `silver-sulfadiazine` | [File:Silver-sulfadiazine.jpg](https://commons.wikimedia.org/wiki/File:Silver-sulfadiazine.jpg) | CC BY-SA 4.0 | A1gard |
+| `betamethasone-cream` | [File:Diprosalic ointment tube.jpeg](https://commons.wikimedia.org/wiki/File:Diprosalic_ointment_tube.jpeg) | CC BY-SA 4.0 | Cnbrb |
+| `clobetasol-cream` | [File:Fevicid Cream.jpg](https://commons.wikimedia.org/wiki/File:Fevicid_Cream.jpg) | CC0 | Abdsomod |
+| `petroleum-jelly` | [File:Vaseline Drug Facts.jpg](https://commons.wikimedia.org/wiki/File:Vaseline_Drug_Facts.jpg) | CC BY-SA 3.0 | Med Chaos |
+| `cetirizine-syrup` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `mometasone-nasal` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `olopatadine-eyedrops` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `budesonide-nebule` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `prednisone-20` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `terbinafine-cream` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `captopril-25` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `enalapril-10` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `nifedipine-30` | Studio reference product image (generated) | Project asset | Gamot Ko |
+| `salicylic-acid-solution` | Studio reference product image (generated) | Project asset | Gamot Ko |

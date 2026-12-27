@@ -1,6 +1,6 @@
-const CACHE_NAME = 'gamot-ko-offline-v8';
+const CACHE_NAME = 'gamot-ko-offline-v9';
 
-// Core files + all 35 local medicine photos pre-cached for 100% offline use (75 total medicines with SVG fallback)
+// Core files + all 75 local medicine photos pre-cached for 100% offline use
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -41,6 +41,46 @@ const PRECACHE_URLS = [
   './medicines/eyedrops-mo.jpg',
   './medicines/vitamin-c-500.jpg',
   './medicines/vitamin-b-complex.jpg',
+  './medicines/levocetirizine-5.jpg',
+  './medicines/fexofenadine-120.jpg',
+  './medicines/desloratadine-5.jpg',
+  './medicines/bilastine-20.jpg',
+  './medicines/chlorphenamine-4.jpg',
+  './medicines/hydroxyzine-25.jpg',
+  './medicines/cetirizine-syrup.jpg',
+  './medicines/fluticasone-nasal.jpg',
+  './medicines/mometasone-nasal.jpg',
+  './medicines/olopatadine-eyedrops.jpg',
+  './medicines/telmisartan-40.jpg',
+  './medicines/irbesartan-150.jpg',
+  './medicines/olmesartan-20.jpg',
+  './medicines/valsartan-80.jpg',
+  './medicines/metoprolol-50.jpg',
+  './medicines/bisoprolol-5.jpg',
+  './medicines/captopril-25.jpg',
+  './medicines/enalapril-10.jpg',
+  './medicines/nifedipine-30.jpg',
+  './medicines/losartan-hctz.jpg',
+  './medicines/salbutamol-nebule.jpg',
+  './medicines/ipratropium-salbutamol-nebule.jpg',
+  './medicines/budesonide-formoterol.jpg',
+  './medicines/fluticasone-salmeterol.jpg',
+  './medicines/budesonide-nebule.jpg',
+  './medicines/salbutamol-tablet.jpg',
+  './medicines/doxofylline-400.jpg',
+  './medicines/prednisone-20.jpg',
+  './medicines/clotrimazole-cream.jpg',
+  './medicines/terbinafine-cream.jpg',
+  './medicines/fusidic-acid-cream.jpg',
+  './medicines/silver-sulfadiazine.jpg',
+  './medicines/calamine-lotion.jpg',
+  './medicines/zinc-oxide-ointment.jpg',
+  './medicines/betamethasone-cream.jpg',
+  './medicines/clobetasol-cream.jpg',
+  './medicines/mometasone-cream.jpg',
+  './medicines/petroleum-jelly.jpg',
+  './medicines/hydrogen-peroxide.jpg',
+  './medicines/salicylic-acid-solution.jpg',
 ];
 
 self.addEventListener('install', (event) => {
