@@ -12,7 +12,7 @@ import {
   Smartphone,
   HelpCircle,
 } from 'lucide-react';
-import { MEDICINES, CATEGORIES, QUICK_SYMPTOMS } from './data/medicines';
+import { MEDICINES, QUICK_SYMPTOMS } from './data/medicines';
 import { checkCabinetSafety } from './data/safetyRules';
 import MedicineCard from './components/MedicineCard';
 import MedicineModal from './components/MedicineModal';
@@ -22,7 +22,6 @@ import SplashScreen from './components/SplashScreen';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const [activeTab, setActiveTab] = useState('all'); // 'all' | 'OTC' | 'Rx' | 'saved'
   const [lang, setLang] = useState(() => {
     try {
@@ -114,7 +113,6 @@ export default function App() {
 
   const resetFilters = () => {
     setSearchQuery('');
-    setSelectedCategory('all');
     setActiveTab('all');
   };
 
@@ -144,13 +142,6 @@ export default function App() {
     const q = searchQuery.trim().toLowerCase();
 
     return MEDICINES.filter((med) => {
-      if (
-        activeTab !== 'saved' &&
-        selectedCategory !== 'all' &&
-        med.category !== selectedCategory
-      ) {
-        return false;
-      }
       if (activeTab === 'OTC' && med.prescriptionType !== 'OTC') return false;
       if (activeTab === 'Rx' && med.prescriptionType !== 'Rx') return false;
       if (activeTab === 'saved' && !savedIds.includes(med.id)) return false;
@@ -173,11 +164,9 @@ export default function App() {
       const tokens = q.split(/\s+/).filter(Boolean);
       return tokens.every((token) => haystack.includes(token));
     });
-  }, [searchQuery, selectedCategory, activeTab, savedIds]);
+  }, [searchQuery, activeTab, savedIds]);
 
-  const hasActiveFilters =
-    searchQuery.trim() !== '' ||
-    (activeTab !== 'saved' && selectedCategory !== 'all');
+  const hasActiveFilters = searchQuery.trim() !== '';
 
   const navItems = [
     {
@@ -378,64 +367,40 @@ export default function App() {
           />
         )}
 
-        {/* Symptoms Horizontal Scroll Bar + Category Filter (on non-Cabinet tabs) */}
+        {/* Visible Horizontal Scrollable Symptoms Strip (on non-Cabinet tabs) */}
         {activeTab !== 'saved' && (
-          <section aria-label="Symptoms and categories" className="space-y-4">
-            {/* Visible Horizontal Scrollable Symptoms Strip */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
-                  {lang === 'tl' ? 'Hanap sa Sintomas' : 'Quick Symptoms'}
-                </span>
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="text-xs font-medium text-[#0F5C52] hover:text-[#0B463E] cursor-pointer"
-                  >
-                    {lang === 'tl' ? 'Alisin ang sintomas' : 'Clear symptom'}
-                  </button>
-                )}
-              </div>
-              <div className="flex items-center gap-2 overflow-x-auto symptom-scrollbar pb-2.5">
-                {QUICK_SYMPTOMS.map((chip) => {
-                  const active =
-                    searchQuery.trim().toLowerCase() ===
-                    chip.query.toLowerCase();
-                  return (
-                    <button
-                      key={chip.query}
-                      type="button"
-                      onClick={() => handleQuickSymptomSelect(chip.query)}
-                      className={`shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer border ${
-                        active
-                          ? 'bg-[#0F5C52] text-white border-[#0F5C52]'
-                          : 'bg-white text-[#1C1917] border-[#E7E5E0] hover:border-[#0F5C52]/40 hover:bg-[#E6F4F1]/60'
-                      }`}
-                    >
-                      {chip[lang]}
-                    </button>
-                  );
-                })}
-              </div>
+          <section aria-label="Quick symptoms" className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                {lang === 'tl' ? 'Hanap sa Sintomas' : 'Quick Symptoms'}
+              </span>
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="text-xs font-medium text-[#0F5C52] hover:text-[#0B463E] cursor-pointer"
+                >
+                  {lang === 'tl' ? 'Alisin ang sintomas' : 'Clear symptom'}
+                </button>
+              )}
             </div>
-
-            {/* Category Filter Strip */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              {CATEGORIES.map((cat) => {
-                const active = selectedCategory === cat.id;
+            <div className="flex items-center gap-2 overflow-x-auto symptom-scrollbar pb-2.5">
+              {QUICK_SYMPTOMS.map((chip) => {
+                const active =
+                  searchQuery.trim().toLowerCase() ===
+                  chip.query.toLowerCase();
                 return (
                   <button
-                    key={cat.id}
+                    key={chip.query}
                     type="button"
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer border ${
+                    onClick={() => handleQuickSymptomSelect(chip.query)}
+                    className={`shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer border ${
                       active
-                        ? 'bg-[#1C1917] text-white border-[#1C1917]'
-                        : 'bg-[#ECEAE4]/65 text-[#57534E] border-transparent hover:border-[#E7E5E0] hover:bg-white hover:text-[#1C1917]'
+                        ? 'bg-[#0F5C52] text-white border-[#0F5C52]'
+                        : 'bg-white text-[#1C1917] border-[#E7E5E0] hover:border-[#0F5C52]/40 hover:bg-[#E6F4F1]/60'
                     }`}
                   >
-                    {cat[lang]}
+                    {chip[lang]}
                   </button>
                 );
               })}
@@ -468,10 +433,7 @@ export default function App() {
             {hasActiveFilters && (
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('all');
-                }}
+                onClick={() => setSearchQuery('')}
                 className="text-xs sm:text-sm font-medium text-[#0F5C52] hover:text-[#0B463E] underline underline-offset-2 cursor-pointer"
               >
                 {lang === 'tl' ? 'I-reset' : 'Reset'}

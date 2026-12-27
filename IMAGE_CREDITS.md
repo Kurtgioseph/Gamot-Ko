@@ -82,3 +82,11 @@ All medicine photographs in `public/medicines/` are sourced from Wikimedia Commo
 | `enalapril-10` | Studio reference product image (generated) | Project asset | Gamot Ko |
 | `nifedipine-30` | Studio reference product image (generated) | Project asset | Gamot Ko |
 | `salicylic-acid-solution` | Studio reference product image (generated) | Project asset | Gamot Ko |
+
+## Branded Medicine Images (`public/medicines/brands/`)
+
+Branded packaging reference photos for the modal image carousel and lightbox (69 Philippine medicines, 119 branded product photos):
+
+- **Official manufacturer & Philippine pharmacy product shots** (Unilab, Watsons PH, Southstar Drug — for educational visual identification): 105 branded product images in `public/medicines/brands/`
+- **Wikimedia Commons**: `tylenol.jpg` ([File:Extra Strength Tylenol and Tylenol PM.jpg](https://commons.wikimedia.org/wiki/File:Extra_Strength_Tylenol_and_Tylenol_PM.jpg), CC BY-SA 4.0, Ragesoss)
+- **Studio reference product images (generated)**: `panadol.jpg`, `tempra.jpg`, `calpol.jpg`, `biogesic-for-kids.jpg`, `advil.jpg`, `ponstan.jpg`, `dolfenal.jpg`, `gardan.jpg`, `alnix.jpg`, `virlix.jpg`, `zyrtec.jpg`, `claritin.jpg`, `allerta.jpg`

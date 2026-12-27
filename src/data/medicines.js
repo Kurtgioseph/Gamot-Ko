@@ -1,5 +1,5 @@
 // Curated dataset of 75 common Philippine medicines for Gamot Ko.
-// The original 35 medicines use local real photographs in public/medicines/<id>.jpg; expanded entries use crisp offline SVG packaging illustrations.
+// All 75 medicines use local photographs in public/medicines/<id>.jpg (with crisp offline SVG packaging fallback if an image fails to load).
 // Retail PHP price ranges verified against major Philippine pharmacies (Watsons PH, Southstar Drug, Rose Pharmacy, TGP, Generika, RiteMED, DOH GMAP).
 // Educational reference only — not a substitute for professional medical advice.
 
@@ -107,6 +107,20 @@ export const QUICK_SYMPTOMS = [
 export const MEDICINES = [
   {
     "id": "paracetamol-500",
+    "brandImages": [
+      {
+        "brand": "Biogesic",
+        "image": "brands/biogesic.webp"
+      },
+      {
+        "brand": "Panadol",
+        "image": "brands/panadol.jpg"
+      },
+      {
+        "brand": "Tylenol",
+        "image": "brands/tylenol.jpg"
+      }
+    ],
     "genericName": "Paracetamol",
     "brandNames": [
       "Biogesic",
@@ -174,6 +188,20 @@ export const MEDICINES = [
   },
   {
     "id": "paracetamol-syrup",
+    "brandImages": [
+      {
+        "brand": "Tempra",
+        "image": "brands/tempra.jpg"
+      },
+      {
+        "brand": "Calpol",
+        "image": "brands/calpol.jpg"
+      },
+      {
+        "brand": "Biogesic for Kids",
+        "image": "brands/biogesic-for-kids.jpg"
+      }
+    ],
     "genericName": "Paracetamol Syrup",
     "brandNames": [
       "Tempra",
@@ -239,6 +267,16 @@ export const MEDICINES = [
   },
   {
     "id": "ibuprofen-200",
+    "brandImages": [
+      {
+        "brand": "Advil",
+        "image": "brands/advil.jpg"
+      },
+      {
+        "brand": "Medicol Advance",
+        "image": "brands/medicol-advance.webp"
+      }
+    ],
     "genericName": "Ibuprofen",
     "brandNames": [
       "Advil",
@@ -309,6 +347,20 @@ export const MEDICINES = [
   },
   {
     "id": "mefenamic-500",
+    "brandImages": [
+      {
+        "brand": "Ponstan",
+        "image": "brands/ponstan.jpg"
+      },
+      {
+        "brand": "Dolfenal",
+        "image": "brands/dolfenal.jpg"
+      },
+      {
+        "brand": "Gardan",
+        "image": "brands/gardan.jpg"
+      }
+    ],
     "genericName": "Mefenamic Acid",
     "brandNames": [
       "Ponstan",
@@ -376,6 +428,16 @@ export const MEDICINES = [
   },
   {
     "id": "naproxen-550",
+    "brandImages": [
+      {
+        "brand": "Flanax",
+        "image": "brands/flanax.webp"
+      },
+      {
+        "brand": "Skelan",
+        "image": "brands/skelan.webp"
+      }
+    ],
     "genericName": "Naproxen Sodium",
     "brandNames": [
       "Flanax",
@@ -443,6 +505,12 @@ export const MEDICINES = [
   },
   {
     "id": "aspirin-80",
+    "brandImages": [
+      {
+        "brand": "Aspilets",
+        "image": "brands/aspilets.webp"
+      }
+    ],
     "genericName": "Aspirin",
     "brandNames": [
       "Aspilets",
@@ -508,6 +576,12 @@ export const MEDICINES = [
   },
   {
     "id": "ambroxol-30",
+    "brandImages": [
+      {
+        "brand": "Mucosolvan",
+        "image": "brands/mucosolvan.webp"
+      }
+    ],
     "genericName": "Ambroxol",
     "brandNames": [
       "Mucosolvan",
@@ -571,6 +645,12 @@ export const MEDICINES = [
   },
   {
     "id": "guaifenesin-syrup",
+    "brandImages": [
+      {
+        "brand": "Robitussin Expectorant",
+        "image": "brands/robitussin-expectorant.webp"
+      }
+    ],
     "genericName": "Guaifenesin",
     "brandNames": [
       "Robitussin Expectorant",
@@ -635,6 +715,16 @@ export const MEDICINES = [
   },
   {
     "id": "saline-nasal",
+    "brandImages": [
+      {
+        "brand": "Salinase",
+        "image": "brands/salinase.webp"
+      },
+      {
+        "brand": "Muconase",
+        "image": "brands/muconase.webp"
+      }
+    ],
     "genericName": "Saline Nasal Spray",
     "brandNames": [
       "Salinase",
@@ -699,6 +789,20 @@ export const MEDICINES = [
   },
   {
     "id": "cetirizine-10",
+    "brandImages": [
+      {
+        "brand": "Alnix",
+        "image": "brands/alnix.jpg"
+      },
+      {
+        "brand": "Virlix",
+        "image": "brands/virlix.jpg"
+      },
+      {
+        "brand": "Zyrtec",
+        "image": "brands/zyrtec.jpg"
+      }
+    ],
     "genericName": "Cetirizine",
     "brandNames": [
       "Alnix",
@@ -768,6 +872,16 @@ export const MEDICINES = [
   },
   {
     "id": "loratadine-10",
+    "brandImages": [
+      {
+        "brand": "Claritin",
+        "image": "brands/claritin.jpg"
+      },
+      {
+        "brand": "Allerta",
+        "image": "brands/allerta.jpg"
+      }
+    ],
     "genericName": "Loratadine",
     "brandNames": [
       "Claritin",
@@ -836,6 +950,16 @@ export const MEDICINES = [
   },
   {
     "id": "diphenhydramine-25",
+    "brandImages": [
+      {
+        "brand": "Benadryl AH",
+        "image": "brands/benadryl-ah.webp"
+      },
+      {
+        "brand": "Benadryl",
+        "image": "brands/benadryl.webp"
+      }
+    ],
     "genericName": "Diphenhydramine",
     "brandNames": [
       "Benadryl",
@@ -903,6 +1027,16 @@ export const MEDICINES = [
   },
   {
     "id": "montelukast-10",
+    "brandImages": [
+      {
+        "brand": "Montiget",
+        "image": "brands/montiget.webp"
+      },
+      {
+        "brand": "Kast",
+        "image": "brands/montelukast-10--kast.webp"
+      }
+    ],
     "genericName": "Montelukast",
     "brandNames": [
       "Singulair",
@@ -967,6 +1101,16 @@ export const MEDICINES = [
   },
   {
     "id": "loperamide-2",
+    "brandImages": [
+      {
+        "brand": "Diatabs",
+        "image": "brands/diatabs.webp"
+      },
+      {
+        "brand": "Imodium",
+        "image": "brands/imodium.webp"
+      }
+    ],
     "genericName": "Loperamide",
     "brandNames": [
       "Diatabs",
@@ -1030,6 +1174,16 @@ export const MEDICINES = [
   },
   {
     "id": "ors-hydrite",
+    "brandImages": [
+      {
+        "brand": "Hydrite",
+        "image": "brands/hydrite.webp"
+      },
+      {
+        "brand": "Pedialyte",
+        "image": "brands/pedialyte.webp"
+      }
+    ],
     "genericName": "Oral Rehydration Salts",
     "brandNames": [
       "Hydrite",
@@ -1096,6 +1250,20 @@ export const MEDICINES = [
   },
   {
     "id": "omeprazole-20",
+    "brandImages": [
+      {
+        "brand": "Omepron",
+        "image": "brands/omepron.webp"
+      },
+      {
+        "brand": "Losec",
+        "image": "brands/losec.webp"
+      },
+      {
+        "brand": "Risek",
+        "image": "brands/risek.webp"
+      }
+    ],
     "genericName": "Omeprazole",
     "brandNames": [
       "Omepron",
@@ -1162,6 +1330,16 @@ export const MEDICINES = [
   },
   {
     "id": "amlodipine-5",
+    "brandImages": [
+      {
+        "brand": "Norvasc",
+        "image": "brands/norvasc.webp"
+      },
+      {
+        "brand": "Amvasc",
+        "image": "brands/amvasc.webp"
+      }
+    ],
     "genericName": "Amlodipine",
     "brandNames": [
       "Norvasc",
@@ -1226,6 +1404,16 @@ export const MEDICINES = [
   },
   {
     "id": "losartan-50",
+    "brandImages": [
+      {
+        "brand": "Cozaar",
+        "image": "brands/cozaar.webp"
+      },
+      {
+        "brand": "Lifezar",
+        "image": "brands/lifezar.webp"
+      }
+    ],
     "genericName": "Losartan",
     "brandNames": [
       "Cozaar",
@@ -1290,6 +1478,16 @@ export const MEDICINES = [
   },
   {
     "id": "atorvastatin-20",
+    "brandImages": [
+      {
+        "brand": "Lipitor",
+        "image": "brands/lipitor.webp"
+      },
+      {
+        "brand": "Avamax",
+        "image": "brands/avamax.webp"
+      }
+    ],
     "genericName": "Atorvastatin",
     "brandNames": [
       "Lipitor",
@@ -1353,6 +1551,16 @@ export const MEDICINES = [
   },
   {
     "id": "salbutamol-inhaler",
+    "brandImages": [
+      {
+        "brand": "Ventolin",
+        "image": "brands/ventolin.webp"
+      },
+      {
+        "brand": "Asmalin",
+        "image": "brands/asmalin.webp"
+      }
+    ],
     "genericName": "Salbutamol",
     "brandNames": [
       "Ventolin",
@@ -1417,6 +1625,16 @@ export const MEDICINES = [
   },
   {
     "id": "amoxicillin-500",
+    "brandImages": [
+      {
+        "brand": "Himox",
+        "image": "brands/himox.webp"
+      },
+      {
+        "brand": "Amoxil",
+        "image": "brands/amoxil.webp"
+      }
+    ],
     "genericName": "Amoxicillin",
     "brandNames": [
       "Amoxil",
@@ -1481,6 +1699,20 @@ export const MEDICINES = [
   },
   {
     "id": "co-amoxiclav-625",
+    "brandImages": [
+      {
+        "brand": "Augmentin",
+        "image": "brands/augmentin.webp"
+      },
+      {
+        "brand": "Natravox",
+        "image": "brands/natravox.webp"
+      },
+      {
+        "brand": "Amoclav",
+        "image": "brands/co-amoxiclav-625--amoclav.webp"
+      }
+    ],
     "genericName": "Co-Amoxiclav",
     "brandNames": [
       "Augmentin",
@@ -1549,6 +1781,16 @@ export const MEDICINES = [
   },
   {
     "id": "azithromycin-500",
+    "brandImages": [
+      {
+        "brand": "Zithromax",
+        "image": "brands/zithromax.webp"
+      },
+      {
+        "brand": "Azithro",
+        "image": "brands/azithromycin-500--azithro.webp"
+      }
+    ],
     "genericName": "Azithromycin",
     "brandNames": [
       "Zithromax",
@@ -1613,6 +1855,12 @@ export const MEDICINES = [
   },
   {
     "id": "cefalexin-500",
+    "brandImages": [
+      {
+        "brand": "Cefalin",
+        "image": "brands/cefalin.webp"
+      }
+    ],
     "genericName": "Cefalexin",
     "brandNames": [
       "Keflex",
@@ -1678,6 +1926,12 @@ export const MEDICINES = [
   },
   {
     "id": "povidone-iodine",
+    "brandImages": [
+      {
+        "brand": "Betadine",
+        "image": "brands/betadine.webp"
+      }
+    ],
     "genericName": "Povidone-Iodine",
     "brandNames": [
       "Betadine"
@@ -1743,6 +1997,16 @@ export const MEDICINES = [
   },
   {
     "id": "mupirocin-ointment",
+    "brandImages": [
+      {
+        "brand": "Bactroban",
+        "image": "brands/bactroban.webp"
+      },
+      {
+        "brand": "Foskina",
+        "image": "brands/foskina.webp"
+      }
+    ],
     "genericName": "Mupirocin",
     "brandNames": [
       "Bactroban",
@@ -1807,6 +2071,20 @@ export const MEDICINES = [
   },
   {
     "id": "hydrocortisone-cream",
+    "brandImages": [
+      {
+        "brand": "Cortizan",
+        "image": "brands/hydrocortisone-cream--cortizan.webp"
+      },
+      {
+        "brand": "Eczacort",
+        "image": "brands/hydrocortisone-cream--eczacort.webp"
+      },
+      {
+        "brand": "Hovicor",
+        "image": "brands/hydrocortisone-cream--hovicor.webp"
+      }
+    ],
     "genericName": "Hydrocortisone",
     "brandNames": [
       "Cortizan",
@@ -1874,6 +2152,12 @@ export const MEDICINES = [
   },
   {
     "id": "ketoconazole-cream",
+    "brandImages": [
+      {
+        "brand": "Nizoral Cream",
+        "image": "brands/nizoral-cream.webp"
+      }
+    ],
     "genericName": "Ketoconazole",
     "brandNames": [
       "Nizoral Cream",
@@ -1940,6 +2224,16 @@ export const MEDICINES = [
   },
   {
     "id": "eyedrops-mo",
+    "brandImages": [
+      {
+        "brand": "Eye Mo Red Eyes",
+        "image": "brands/eye-mo-red-eyes.webp"
+      },
+      {
+        "brand": "Systane (lubricant)",
+        "image": "brands/systane.webp"
+      }
+    ],
     "genericName": "Eye Drops",
     "brandNames": [
       "Eye Mo Red Eyes",
@@ -2004,6 +2298,20 @@ export const MEDICINES = [
   },
   {
     "id": "vitamin-c-500",
+    "brandImages": [
+      {
+        "brand": "Poten-Cee",
+        "image": "brands/poten-cee.webp"
+      },
+      {
+        "brand": "Ceelin",
+        "image": "brands/ceelin.webp"
+      },
+      {
+        "brand": "Immunpro",
+        "image": "brands/immunpro.webp"
+      }
+    ],
     "genericName": "Vitamin C",
     "brandNames": [
       "Poten-Cee",
@@ -2069,6 +2377,16 @@ export const MEDICINES = [
   },
   {
     "id": "vitamin-b-complex",
+    "brandImages": [
+      {
+        "brand": "Neurobion",
+        "image": "brands/neurobion.webp"
+      },
+      {
+        "brand": "Pharex B-Complex",
+        "image": "brands/pharex-b-complex.webp"
+      }
+    ],
     "genericName": "Vitamin B-Complex",
     "brandNames": [
       "Neurobion",
@@ -2202,6 +2520,16 @@ export const MEDICINES = [
   },
   {
     "id": "neozep-combo",
+    "brandImages": [
+      {
+        "brand": "Bioflu",
+        "image": "brands/bioflu.webp"
+      },
+      {
+        "brand": "Decolgen",
+        "image": "brands/decolgen.webp"
+      }
+    ],
     "genericName": "Neozep Forte",
     "brandNames": [
       "Bioflu",
@@ -2275,6 +2603,12 @@ export const MEDICINES = [
   },
   {
     "id": "dextromethorphan-combo",
+    "brandImages": [
+      {
+        "brand": "Robitussin DM",
+        "image": "brands/robitussin-dm.webp"
+      }
+    ],
     "genericName": "Tuseran Forte",
     "brandNames": [
       "Robitussin DM"
@@ -2341,6 +2675,12 @@ export const MEDICINES = [
   },
   {
     "id": "kremil-s",
+    "brandImages": [
+      {
+        "brand": "Maalox Plus",
+        "image": "brands/maalox-plus.webp"
+      }
+    ],
     "genericName": "Kremil-S",
     "brandNames": [
       "Maalox Plus"
@@ -2407,7 +2747,16 @@ export const MEDICINES = [
   },
   {
     "id": "levocetirizine-5",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Xyzal",
+        "image": "brands/xyzal.webp"
+      },
+      {
+        "brand": "Allerzet",
+        "image": "brands/levocetirizine-5--allerzet.webp"
+      }
+    ],
     "genericName": "Levocetirizine",
     "brandNames": [
       "Xyzal",
@@ -2476,7 +2825,12 @@ export const MEDICINES = [
   },
   {
     "id": "fexofenadine-120",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Telfast 120mg",
+        "image": "brands/telfast.webp"
+      }
+    ],
     "genericName": "Fexofenadine",
     "brandNames": [
       "Telfast 120mg",
@@ -2544,7 +2898,6 @@ export const MEDICINES = [
   },
   {
     "id": "desloratadine-5",
-    "useIllustration": true,
     "genericName": "Desloratadine",
     "brandNames": [
       "Aerius",
@@ -2612,7 +2965,12 @@ export const MEDICINES = [
   },
   {
     "id": "bilastine-20",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Bilaxten",
+        "image": "brands/bilaxten.webp"
+      }
+    ],
     "genericName": "Bilastine",
     "brandNames": [
       "Bilaxten"
@@ -2680,7 +3038,12 @@ export const MEDICINES = [
   },
   {
     "id": "chlorphenamine-4",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Antamin",
+        "image": "brands/antamin.webp"
+      }
+    ],
     "genericName": "Chlorphenamine Maleate",
     "brandNames": [
       "Antamin"
@@ -2748,7 +3111,12 @@ export const MEDICINES = [
   },
   {
     "id": "hydroxyzine-25",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Sedazine",
+        "image": "brands/hydroxyzine-25--sedazine.jpg"
+      }
+    ],
     "genericName": "Hydroxyzine",
     "brandNames": [
       "Iterax",
@@ -2815,7 +3183,16 @@ export const MEDICINES = [
   },
   {
     "id": "cetirizine-syrup",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Alnix",
+        "image": "brands/cetirizine-syrup--alnix.webp"
+      },
+      {
+        "brand": "Allerkid",
+        "image": "brands/cetirizine-syrup--allerkid.webp"
+      }
+    ],
     "genericName": "Cetirizine Syrup",
     "brandNames": [
       "Alnix",
@@ -2884,7 +3261,12 @@ export const MEDICINES = [
   },
   {
     "id": "fluticasone-nasal",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Avamys",
+        "image": "brands/fluticasone-nasal--avamys.webp"
+      }
+    ],
     "genericName": "Fluticasone Furoate Nasal Spray",
     "brandNames": [
       "Avamys"
@@ -2951,7 +3333,16 @@ export const MEDICINES = [
   },
   {
     "id": "mometasone-nasal",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Nasonex",
+        "image": "brands/mometasone-nasal--nasonex.webp"
+      },
+      {
+        "brand": "Momeclir",
+        "image": "brands/mometasone-nasal--momeclir.webp"
+      }
+    ],
     "genericName": "Mometasone Furoate Nasal Spray",
     "brandNames": [
       "Nasonex",
@@ -3019,7 +3410,12 @@ export const MEDICINES = [
   },
   {
     "id": "olopatadine-eyedrops",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Patanol",
+        "image": "brands/olopatadine-eyedrops--patanol.webp"
+      }
+    ],
     "genericName": "Olopatadine Eye Drops",
     "brandNames": [
       "Patanol"
@@ -3085,7 +3481,12 @@ export const MEDICINES = [
   },
   {
     "id": "telmisartan-40",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Micardis",
+        "image": "brands/telmisartan-40--micardis.webp"
+      }
+    ],
     "genericName": "Telmisartan",
     "brandNames": [
       "Micardis",
@@ -3152,7 +3553,16 @@ export const MEDICINES = [
   },
   {
     "id": "irbesartan-150",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Aprovel",
+        "image": "brands/irbesartan-150--aprovel.webp"
+      },
+      {
+        "brand": "Irbezyd",
+        "image": "brands/irbesartan-150--irbezyd.webp"
+      }
+    ],
     "genericName": "Irbesartan",
     "brandNames": [
       "Aprovel",
@@ -3219,7 +3629,16 @@ export const MEDICINES = [
   },
   {
     "id": "olmesartan-20",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Olmetec",
+        "image": "brands/olmesartan-20--olmetec.webp"
+      },
+      {
+        "brand": "Alzor",
+        "image": "brands/olmesartan-20--alzor.webp"
+      }
+    ],
     "genericName": "Olmesartan",
     "brandNames": [
       "Olmetec",
@@ -3285,7 +3704,16 @@ export const MEDICINES = [
   },
   {
     "id": "valsartan-80",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Diovan",
+        "image": "brands/valsartan-80--diovan.jpg"
+      },
+      {
+        "brand": "Tareg",
+        "image": "brands/valsartan-80--tareg.webp"
+      }
+    ],
     "genericName": "Valsartan",
     "brandNames": [
       "Diovan",
@@ -3353,7 +3781,16 @@ export const MEDICINES = [
   },
   {
     "id": "metoprolol-50",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Betaloc",
+        "image": "brands/metoprolol-50--betaloc.jpg"
+      },
+      {
+        "brand": "Neobloc",
+        "image": "brands/metoprolol-50--neobloc.webp"
+      }
+    ],
     "genericName": "Metoprolol Tartrate",
     "brandNames": [
       "Betaloc",
@@ -3422,7 +3859,12 @@ export const MEDICINES = [
   },
   {
     "id": "bisoprolol-5",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Concor",
+        "image": "brands/bisoprolol-5--concor.webp"
+      }
+    ],
     "genericName": "Bisoprolol",
     "brandNames": [
       "Concor"
@@ -3490,7 +3932,6 @@ export const MEDICINES = [
   },
   {
     "id": "captopril-25",
-    "useIllustration": true,
     "genericName": "Captopril",
     "brandNames": [
       "Capoten",
@@ -3557,7 +3998,12 @@ export const MEDICINES = [
   },
   {
     "id": "enalapril-10",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Hypace",
+        "image": "brands/enalapril-10--hypace.webp"
+      }
+    ],
     "genericName": "Enalapril",
     "brandNames": [
       "Hypace",
@@ -3625,7 +4071,12 @@ export const MEDICINES = [
   },
   {
     "id": "nifedipine-30",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Adalat GITS",
+        "image": "brands/nifedipine-30--adalat-gits.webp"
+      }
+    ],
     "genericName": "Nifedipine ER",
     "brandNames": [
       "Adalat GITS",
@@ -3692,7 +4143,12 @@ export const MEDICINES = [
   },
   {
     "id": "losartan-hctz",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Combizar",
+        "image": "brands/losartan-hctz--combizar.webp"
+      }
+    ],
     "genericName": "Losartan + Hydrochlorothiazide",
     "brandNames": [
       "Hyzaar",
@@ -3760,7 +4216,16 @@ export const MEDICINES = [
   },
   {
     "id": "salbutamol-nebule",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Ventolin Nebules",
+        "image": "brands/salbutamol-nebule--ventolin-nebules.webp"
+      },
+      {
+        "brand": "Asmalin Pulmoneb",
+        "image": "brands/salbutamol-nebule--asmalin-pulmoneb.webp"
+      }
+    ],
     "genericName": "Salbutamol Nebule",
     "brandNames": [
       "Ventolin Nebules",
@@ -3827,7 +4292,16 @@ export const MEDICINES = [
   },
   {
     "id": "ipratropium-salbutamol-nebule",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Combivent UDV",
+        "image": "brands/ipratropium-salbutamol-nebule--combivent-udv.webp"
+      },
+      {
+        "brand": "Duavent",
+        "image": "brands/ipratropium-salbutamol-nebule--duavent.webp"
+      }
+    ],
     "genericName": "Ipratropium + Salbutamol Nebule",
     "brandNames": [
       "Combivent UDV",
@@ -3895,7 +4369,16 @@ export const MEDICINES = [
   },
   {
     "id": "budesonide-formoterol",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Symbicort Turbuhaler",
+        "image": "brands/budesonide-formoterol--symbicort-turbuhaler.webp"
+      },
+      {
+        "brand": "Symbicort Rapihaler",
+        "image": "brands/budesonide-formoterol--symbicort-rapihaler.webp"
+      }
+    ],
     "genericName": "Budesonide + Formoterol Inhaler",
     "brandNames": [
       "Symbicort Turbuhaler",
@@ -3964,7 +4447,20 @@ export const MEDICINES = [
   },
   {
     "id": "fluticasone-salmeterol",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Seretide Evohaler",
+        "image": "brands/fluticasone-salmeterol--seretide-evohaler.webp"
+      },
+      {
+        "brand": "Salmeflo",
+        "image": "brands/fluticasone-salmeterol--salmeflo.webp"
+      },
+      {
+        "brand": "Saltrol",
+        "image": "brands/fluticasone-salmeterol--saltrol.webp"
+      }
+    ],
     "genericName": "Fluticasone + Salmeterol Inhaler",
     "brandNames": [
       "Seretide Evohaler",
@@ -4033,7 +4529,12 @@ export const MEDICINES = [
   },
   {
     "id": "budesonide-nebule",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Budecort Respules",
+        "image": "brands/budesonide-nebule--budecort-respules.webp"
+      }
+    ],
     "genericName": "Budesonide Nebule",
     "brandNames": [
       "Budecort Respules",
@@ -4099,7 +4600,12 @@ export const MEDICINES = [
   },
   {
     "id": "salbutamol-tablet",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "RiteMED Salbutamol",
+        "image": "brands/salbutamol-tablet--ritemed-salbutamol.webp"
+      }
+    ],
     "genericName": "Salbutamol Tablet",
     "brandNames": [
       "Ventolin",
@@ -4165,7 +4671,20 @@ export const MEDICINES = [
   },
   {
     "id": "doxofylline-400",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Ansimar",
+        "image": "brands/doxofylline-400--ansimar.webp"
+      },
+      {
+        "brand": "Dilatair",
+        "image": "brands/doxofylline-400--dilatair.webp"
+      },
+      {
+        "brand": "Doxofix",
+        "image": "brands/doxofylline-400--doxofix.webp"
+      }
+    ],
     "genericName": "Doxofylline",
     "brandNames": [
       "Ansimar",
@@ -4232,7 +4751,12 @@ export const MEDICINES = [
   },
   {
     "id": "prednisone-20",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Prolix",
+        "image": "brands/prednisone-20--prolix.webp"
+      }
+    ],
     "genericName": "Prednisone",
     "brandNames": [
       "Prolix",
@@ -4298,7 +4822,12 @@ export const MEDICINES = [
   },
   {
     "id": "clotrimazole-cream",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Canesten",
+        "image": "brands/clotrimazole-cream--canesten.webp"
+      }
+    ],
     "genericName": "Clotrimazole Cream",
     "brandNames": [
       "Canesten"
@@ -4366,7 +4895,12 @@ export const MEDICINES = [
   },
   {
     "id": "terbinafine-cream",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Lamisil",
+        "image": "brands/terbinafine-cream--lamisil.webp"
+      }
+    ],
     "genericName": "Terbinafine Cream",
     "brandNames": [
       "Lamisil",
@@ -4434,7 +4968,12 @@ export const MEDICINES = [
   },
   {
     "id": "fusidic-acid-cream",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Fucidin",
+        "image": "brands/fusidic-acid-cream--fucidin.webp"
+      }
+    ],
     "genericName": "Fusidic Acid Cream",
     "brandNames": [
       "Fucidin"
@@ -4501,7 +5040,12 @@ export const MEDICINES = [
   },
   {
     "id": "silver-sulfadiazine",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Flammazine",
+        "image": "brands/silver-sulfadiazine--flammazine.webp"
+      }
+    ],
     "genericName": "Silver Sulfadiazine Cream",
     "brandNames": [
       "Flammazine",
@@ -4569,7 +5113,6 @@ export const MEDICINES = [
   },
   {
     "id": "calamine-lotion",
-    "useIllustration": true,
     "genericName": "Calamine Lotion",
     "brandNames": [
       "ChloRelief",
@@ -4640,7 +5183,12 @@ export const MEDICINES = [
   },
   {
     "id": "zinc-oxide-ointment",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Calmoseptine",
+        "image": "brands/zinc-oxide-ointment--calmoseptine.webp"
+      }
+    ],
     "genericName": "Zinc Oxide + Calamine Ointment",
     "brandNames": [
       "Calmoseptine"
@@ -4709,7 +5257,12 @@ export const MEDICINES = [
   },
   {
     "id": "betamethasone-cream",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Betnovate",
+        "image": "brands/betamethasone-cream--betnovate.webp"
+      }
+    ],
     "genericName": "Betamethasone Valerate Cream",
     "brandNames": [
       "Betnovate",
@@ -4777,7 +5330,16 @@ export const MEDICINES = [
   },
   {
     "id": "clobetasol-cream",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Dermovate",
+        "image": "brands/clobetasol-cream--dermovate.webp"
+      },
+      {
+        "brand": "Glevate",
+        "image": "brands/clobetasol-cream--glevate.webp"
+      }
+    ],
     "genericName": "Clobetasol Propionate Cream",
     "brandNames": [
       "Dermovate",
@@ -4843,7 +5405,16 @@ export const MEDICINES = [
   },
   {
     "id": "mometasone-cream",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Elica",
+        "image": "brands/mometasone-cream--elica.webp"
+      },
+      {
+        "brand": "Momate",
+        "image": "brands/mometasone-cream--momate.webp"
+      }
+    ],
     "genericName": "Mometasone Furoate Cream",
     "brandNames": [
       "Elica",
@@ -4910,7 +5481,12 @@ export const MEDICINES = [
   },
   {
     "id": "petroleum-jelly",
-    "useIllustration": true,
+    "brandImages": [
+      {
+        "brand": "Vaseline Healing Jelly",
+        "image": "brands/petroleum-jelly--vaseline-healing-jelly.webp"
+      }
+    ],
     "genericName": "Petroleum Jelly",
     "brandNames": [
       "Vaseline Healing Jelly",
@@ -4977,7 +5553,6 @@ export const MEDICINES = [
   },
   {
     "id": "hydrogen-peroxide",
-    "useIllustration": true,
     "genericName": "Hydrogen Peroxide",
     "brandNames": [
       "Rhea Agua Oxinada",
@@ -5042,7 +5617,6 @@ export const MEDICINES = [
   },
   {
     "id": "salicylic-acid-solution",
-    "useIllustration": true,
     "genericName": "Salicylic Acid Solution",
     "brandNames": [
       "Rhea Salicylic Acid"

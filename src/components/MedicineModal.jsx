@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 import {
   X,
   Bookmark,
@@ -9,6 +9,9 @@ import {
   Languages,
   Volume2,
   VolumeX,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
 } from 'lucide-react';
 import MedicineIllustration from './MedicineIllustration';
 import { formatPeso } from './MedicineCard';
@@ -23,6 +26,76 @@ export default function MedicineModal({
   onClose,
 }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [failedSlides, setFailedSlides] = useState({});
+  const touchStartX = useRef(null);
+
+  const slides = useMemo(() => {
+    if (!medicine) return [];
+    const mainSrc = medicine.image
+      ? `./medicines/${medicine.image}`
+      : `./medicines/${medicine.id}.jpg`;
+    const list = [
+      {
+        src: mainSrc,
+        label: lang === 'tl' ? 'Generiko / Reference' : 'Generic / Reference',
+        brand: null,
+      },
+    ];
+    if (Array.isArray(medicine.brandImages)) {
+      for (const item of medicine.brandImages) {
+        if (item?.image && item?.brand) {
+          list.push({
+            src: `./medicines/${item.image}`,
+            label: item.brand,
+            brand: item.brand,
+          });
+        }
+      }
+    }
+    return list;
+  }, [medicine, lang]);
+
+  const hasMultipleSlides = slides.length > 1;
+  const safeSlideIndex =
+    slides.length > 0 ? Math.min(activeSlideIndex, slides.length - 1) : 0;
+  const currentSlide = slides[safeSlideIndex] || null;
+
+  const goToPrevSlide = (e) => {
+    if (e) e.stopPropagation();
+    if (slides.length <= 1) return;
+    setActiveSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goToNextSlide = (e) => {
+    if (e) e.stopPropagation();
+    if (slides.length <= 1) return;
+    setActiveSlideIndex((prev) => (prev + 1) % slides.length);
+  };
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches?.[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || slides.length <= 1) return;
+    const endX = e.changedTouches?.[0]?.clientX ?? null;
+    if (endX !== null) {
+      const delta = endX - touchStartX.current;
+      if (Math.abs(delta) > 40) {
+        if (delta > 0) goToPrevSlide();
+        else goToNextSlide();
+      }
+    }
+    touchStartX.current = null;
+  };
+
+  useEffect(() => {
+    setActiveSlideIndex(0);
+    setIsLightboxOpen(false);
+    setFailedSlides({});
+  }, [medicine?.id]);
 
   const stopSpeech = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -35,8 +108,20 @@ export default function MedicineModal({
     if (!medicine) return;
     const handleKey = (e) => {
       if (e.key === 'Escape') {
+        if (isLightboxOpen) {
+          setIsLightboxOpen(false);
+          return;
+        }
         stopSpeech();
         onClose();
+      } else if (e.key === 'ArrowLeft' && slides.length > 1) {
+        e.preventDefault();
+        setActiveSlideIndex(
+          (prev) => (prev - 1 + slides.length) % slides.length
+        );
+      } else if (e.key === 'ArrowRight' && slides.length > 1) {
+        e.preventDefault();
+        setActiveSlideIndex((prev) => (prev + 1) % slides.length);
       }
     };
     document.body.style.overflow = 'hidden';
@@ -46,7 +131,7 @@ export default function MedicineModal({
       window.removeEventListener('keydown', handleKey);
       stopSpeech();
     };
-  }, [medicine, onClose]);
+  }, [medicine, onClose, isLightboxOpen, slides.length]);
 
   useEffect(() => {
     stopSpeech();
@@ -158,8 +243,117 @@ export default function MedicineModal({
 
         {/* Scrollable Content */}
         <div className="overflow-y-auto px-5 py-5 space-y-6">
-          {/* Medicine Photo */}
-          <MedicineIllustration medicine={medicine} size="detail" />
+          {/* Medicine Photo Carousel (clickable for full-screen lightbox) */}
+          <div className="space-y-2">
+            <div
+              onClick={() => setIsLightboxOpen(true)}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsLightboxOpen(true);
+                }
+              }}
+              aria-label={
+                lang === 'tl'
+                  ? `Palakihin ang larawan ng ${currentSlide?.label || medicine.genericName}`
+                  : `Zoom ${currentSlide?.label || medicine.genericName} photo`
+              }
+              className="group relative w-full h-52 sm:h-60 rounded-xl p-3 bg-[#F5F4F0] border border-[#E7E5E0] hover:border-[#0F5C52]/40 flex items-center justify-center overflow-hidden select-none cursor-zoom-in transition-colors"
+            >
+              {currentSlide && !failedSlides[currentSlide.src] ? (
+                <img
+                  key={currentSlide.src}
+                  src={currentSlide.src}
+                  alt={`${medicine.genericName} — ${currentSlide.label}`}
+                  onError={() =>
+                    setFailedSlides((prev) => ({
+                      ...prev,
+                      [currentSlide.src]: true,
+                    }))
+                  }
+                  className="w-full h-full object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.02]"
+                />
+              ) : (
+                <MedicineIllustration medicine={medicine} size="detail" />
+              )}
+
+              {/* Brand / Slide Label Pill (top-left) */}
+              {currentSlide && hasMultipleSlides && (
+                <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/92 backdrop-blur-xs border border-[#E7E5E0] shadow-xs text-xs font-semibold text-[#1C1917] flex items-center gap-1.5 pointer-events-none">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      currentSlide.brand ? 'bg-[#0F5C52]' : 'bg-[#78716C]'
+                    }`}
+                  />
+                  <span>{currentSlide.label}</span>
+                  <span className="text-[#78716C] font-normal tabular-nums">
+                    {safeSlideIndex + 1}/{slides.length}
+                  </span>
+                </div>
+              )}
+
+              {/* Zoom Hint (top-right) */}
+              <div className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-[#E7E5E0] text-[#57534E] group-hover:text-[#0F5C52] shadow-xs transition-colors pointer-events-none">
+                <ZoomIn className="w-4 h-4" />
+              </div>
+
+              {/* Inline Left / Right Arrows */}
+              {hasMultipleSlides && (
+                <>
+                  <button
+                    type="button"
+                    onClick={goToPrevSlide}
+                    aria-label={
+                      lang === 'tl' ? 'Nakaraang larawan' : 'Previous image'
+                    }
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/92 hover:bg-white border border-[#E7E5E0] shadow-sm flex items-center justify-center text-[#1C1917] hover:text-[#0F5C52] transition-all active:scale-95 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goToNextSlide}
+                    aria-label={
+                      lang === 'tl' ? 'Susunod na larawan' : 'Next image'
+                    }
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/92 hover:bg-white border border-[#E7E5E0] shadow-sm flex items-center justify-center text-[#1C1917] hover:text-[#0F5C52] transition-all active:scale-95 cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Dot Indicators + Hint */}
+            {hasMultipleSlides && (
+              <div className="flex items-center justify-between px-1">
+                <div className="flex items-center gap-1.5">
+                  {slides.map((slide, idx) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setActiveSlideIndex(idx)}
+                      aria-label={slide.label}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === safeSlideIndex
+                          ? 'w-5 bg-[#0F5C52]'
+                          : 'w-1.5 bg-[#D6D3CD] hover:bg-[#A8A29E]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[11px] text-[#78716C]">
+                  {lang === 'tl'
+                    ? 'I-tap ang larawan o pumili ng brand'
+                    : 'Tap photo to zoom or pick a brand'}
+                </span>
+              </div>
+            )}
+          </div>
 
           {/* Title, Strength, Brands & Clean Action Row */}
           <div className="space-y-4">
@@ -176,14 +370,44 @@ export default function MedicineModal({
               </p>
 
               <div className="flex flex-wrap gap-1.5 mt-3">
-                {medicine.brandNames.map((brand) => (
-                  <span
-                    key={brand}
-                    className="px-2.5 py-1 rounded-lg bg-[#F7F6F2] border border-[#E7E5E0] text-[#1C1917] text-xs font-medium"
-                  >
-                    {brand}
-                  </span>
-                ))}
+                {medicine.brandNames.map((brand) => {
+                  const slideIdx = slides.findIndex(
+                    (s) => s.brand?.toLowerCase() === brand.toLowerCase()
+                  );
+                  const hasPhoto = slideIdx !== -1;
+                  const isActiveBrand = hasPhoto && slideIdx === safeSlideIndex;
+
+                  if (hasPhoto) {
+                    return (
+                      <button
+                        key={brand}
+                        type="button"
+                        onClick={() => setActiveSlideIndex(slideIdx)}
+                        className={`px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                          isActiveBrand
+                            ? 'bg-[#E6F4F1] border-[#0F5C52] text-[#0F5C52] font-semibold'
+                            : 'bg-[#F7F6F2] border-[#E7E5E0] text-[#1C1917] hover:border-[#0F5C52]/50 hover:bg-[#E6F4F1]/50'
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            isActiveBrand ? 'bg-[#0F5C52]' : 'bg-[#0F5C52]/50'
+                          }`}
+                        />
+                        <span>{brand}</span>
+                      </button>
+                    );
+                  }
+
+                  return (
+                    <span
+                      key={brand}
+                      className="px-2.5 py-1 rounded-lg bg-[#F7F6F2] border border-[#E7E5E0] text-[#1C1917] text-xs font-medium"
+                    >
+                      {brand}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
@@ -415,6 +639,117 @@ export default function MedicineModal({
           </p>
         </div>
       </div>
+
+      {/* Full-Screen Image Lightbox */}
+      {isLightboxOpen && currentSlide && (
+        <div
+          className="fixed inset-0 z-[60] bg-[#1C1917]/92 backdrop-blur-sm flex flex-col items-center justify-between p-4 sm:p-6 animate-backdrop"
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsLightboxOpen(false);
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          role="dialog"
+          aria-modal="true"
+          aria-label={currentSlide.label}
+        >
+          {/* Lightbox Top Bar */}
+          <div
+            className="w-full max-w-3xl flex items-center justify-between gap-3 text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="min-w-0">
+              <div className="text-sm sm:text-base font-semibold truncate">
+                {currentSlide.brand
+                  ? `${currentSlide.brand} — ${medicine.genericName}`
+                  : medicine.genericName}
+              </div>
+              <div className="text-xs text-white/70">
+                {currentSlide.label}
+                {hasMultipleSlides &&
+                  ` · ${safeSlideIndex + 1} / ${slides.length}`}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsLightboxOpen(false)}
+              aria-label={lang === 'tl' ? 'Isara ang larawan' : 'Close viewer'}
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Lightbox Center Image + Left/Right Arrows */}
+          <div
+            className="relative w-full max-w-3xl flex-1 flex items-center justify-center my-4 min-h-0"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {hasMultipleSlides && (
+              <button
+                type="button"
+                onClick={goToPrevSlide}
+                aria-label={
+                  lang === 'tl' ? 'Nakaraang larawan' : 'Previous image'
+                }
+                className="absolute left-0 sm:left-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 flex items-center justify-center transition-all active:scale-95 cursor-pointer"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+            )}
+
+            <div className="max-h-[70vh] max-w-[82vw] sm:max-w-[75vw] rounded-2xl bg-[#F5F4F0] p-3 sm:p-4 shadow-2xl flex items-center justify-center overflow-hidden">
+              {!failedSlides[currentSlide.src] ? (
+                <img
+                  key={currentSlide.src}
+                  src={currentSlide.src}
+                  alt={`${medicine.genericName} — ${currentSlide.label}`}
+                  className="max-h-[65vh] max-w-full object-contain rounded-xl"
+                />
+              ) : (
+                <div className="w-64 h-64">
+                  <MedicineIllustration medicine={medicine} size="detail" />
+                </div>
+              )}
+            </div>
+
+            {hasMultipleSlides && (
+              <button
+                type="button"
+                onClick={goToNextSlide}
+                aria-label={lang === 'tl' ? 'Susunod na larawan' : 'Next image'}
+                className="absolute right-0 sm:right-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 flex items-center justify-center transition-all active:scale-95 cursor-pointer"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            )}
+          </div>
+
+          {/* Lightbox Bottom Brand Switcher Pills */}
+          {hasMultipleSlides && (
+            <div
+              className="flex flex-wrap items-center justify-center gap-2 max-w-3xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {slides.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActiveSlideIndex(idx)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
+                    idx === safeSlideIndex
+                      ? 'bg-white text-[#1C1917] border-white font-semibold'
+                      : 'bg-white/10 text-white/85 border-white/20 hover:bg-white/20'
+                  }`}
+                >
+                  {slide.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
