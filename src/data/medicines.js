@@ -4755,6 +4755,10 @@ export const MEDICINES = [
       {
         "brand": "Prolix",
         "image": "brands/prednisone-20--prolix.webp"
+      },
+      {
+        "brand": "Pred-20",
+        "image": "brands/prednisone-20--pred-20.webp"
       }
     ],
     "genericName": "Prednisone",
@@ -5553,6 +5557,12 @@ export const MEDICINES = [
   },
   {
     "id": "hydrogen-peroxide",
+    "brandImages": [
+      {
+        "brand": "Cleene",
+        "image": "brands/hydrogen-peroxide--cleene.webp"
+      }
+    ],
     "genericName": "Hydrogen Peroxide",
     "brandNames": [
       "Rhea Agua Oxinada",
