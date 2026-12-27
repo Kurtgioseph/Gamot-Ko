@@ -310,8 +310,8 @@ export default function MedicineModal({
 
             <p className="text-xs text-[#57534E]">
               {lang === 'tl'
-                ? 'Tinatayang presyo lamang; maaaring mag-iba sa bawat botika.'
-                : 'Estimated reference prices; actual pharmacy prices may vary.'}
+                ? 'Base sa aktwal na presyo sa mga botika sa PH (Watsons, Southstar, TGP, RiteMED); maaaring mag-iba sa bawat sangay.'
+                : 'Based on actual PH retail pharmacy prices (Watsons, Southstar, TGP, RiteMED); branch prices may vary.'}
             </p>
           </section>
 

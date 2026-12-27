@@ -11,7 +11,7 @@ Ever needed to check what a medicine is for, whether it needs a prescription, or
 - **Works 100% Offline:** All medicine data, custom packaging illustrations, and bookmarks are cached locally via a Service Worker and `localStorage`, with a live **Offline Mode** status indicator.
 - **Search by Brand, Generic Name, or Symptom:** Find medicines using Philippine brand names (*Biogesic*, *Solmux*, *Norvasc*), generic names (*Paracetamol*, *Amlodipine*), or everyday English/Taglish symptoms (*lagnat*, *ubo*, *high blood*, *pagtatae*).
 - **English ↔ Taglish Toggle:** Instantly switch medicine purposes, plain-language descriptions, safety warnings, and doctor-consult reminders between English and everyday Taglish.
-- **Branded vs. Generic Price Comparison (₱):** Side-by-side illustrative reference price ranges showing potential generic savings.
+- **Branded vs. Generic Price Comparison (₱):** Side-by-side reference price ranges verified against actual Philippine retail pharmacies (Watsons PH, Southstar Drug, Rose Pharmacy, TGP, Generika, RiteMED) showing potential generic savings.
 - **OTC vs. Rx Safety Badges:** Clear **Over-the-Counter (OTC)** vs. **Prescription Required (Rx)** badges, safety warnings, and *"Consult a Doctor"* reminders (such as booking an online teleconsultation via E-Konsulta).
 - **Offline Medicine Cabinet:** Bookmark frequently checked medicines locally for one-tap offline access.
 
@@ -34,7 +34,7 @@ npm run preview
 Then open Chrome DevTools → **Network** → check **Offline** and reload or search — **Gamot Ko** continues working with zero internet connection.
 
 ## Disclaimer & Data Notice
-Gamot Ko is an **educational reference prototype** using a **curated sample dataset** (fictional/illustrative PHP price ranges; zero real patient data). It is not a substitute for professional medical advice, diagnosis, or a licensed physician's prescription.
+Gamot Ko is an **educational reference prototype** using a **curated dataset** (PHP price ranges verified against actual Philippine retail pharmacy listings; zero real patient data). It is not a substitute for professional medical advice, diagnosis, or a licensed physician's prescription.
 
 ## License
 Released under the [MIT License](./LICENSE).

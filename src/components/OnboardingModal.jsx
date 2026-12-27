@@ -18,8 +18,8 @@ export default function OnboardingModal({ lang, onToggleLang, onFinish }) {
           : 'Works 100% Offline',
       desc:
         lang === 'tl'
-          ? '35 karaniwang gamot, tinatayang presyo, at larawan — handa kahit brownout o mahina ang signal.'
-          : '35 common Philippine medicines, estimated prices, and photos cached locally for offline use.',
+          ? '75 karaniwang gamot, aktwal na presyo sa PH, at gabay — handa kahit brownout o mahina ang signal.'
+          : '75 common Philippine medicines, verified PH pharmacy prices, and safety info cached locally for offline use.',
     },
     {
       icon: Search,

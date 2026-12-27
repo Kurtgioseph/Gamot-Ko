@@ -1,6 +1,6 @@
-const CACHE_NAME = 'gamot-ko-offline-v7';
+const CACHE_NAME = 'gamot-ko-offline-v8';
 
-// Core files + all 35 unique local medicine photos pre-cached for 100% offline use
+// Core files + all 35 local medicine photos pre-cached for 100% offline use (75 total medicines with SVG fallback)
 const PRECACHE_URLS = [
   './',
   './index.html',
