@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
  * tailored to each medicine's dosage form and accent color so it works 100% offline.
  */
 function FormFallbackSvg({ medicine, size }) {
-  const accent = medicine.accentColor || '#0F5C52';
+  const accent = medicine.accentColor || '#1E40AF';
   const form = (medicine.form || 'tablet').toLowerCase();
   const isDetail = size === 'detail';
   const label = (medicine.brandNames?.[0] || medicine.genericName || '').slice(0, 16);
@@ -156,7 +156,7 @@ export default function MedicineIllustration({ medicine, size = 'card' }) {
 
   return (
     <div
-      className={`${containerClass} bg-[#F5F4F0] border border-[#E7E5E0] flex items-center justify-center overflow-hidden select-none shrink-0`}
+      className={`${containerClass} bg-[#F1F5F9] border border-[#E2E8F0] flex items-center justify-center overflow-hidden select-none shrink-0`}
     >
       {imgFailed ? (
         <FormFallbackSvg medicine={medicine} size={size} />

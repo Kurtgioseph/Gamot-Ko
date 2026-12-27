@@ -58,32 +58,32 @@ export default function OnboardingModal({ lang, onToggleLang, onFinish }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1C1917]/50 backdrop-blur-xs p-0 sm:p-4 animate-backdrop"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0F172A]/50 backdrop-blur-xs p-0 sm:p-4 animate-backdrop"
       onClick={onFinish}
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-modal-title"
     >
       <div
-        className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl shadow-xl border border-[#E7E5E0] overflow-hidden animate-modal-pop"
+        className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl shadow-xl border border-[#E2E8F0] overflow-hidden animate-modal-pop"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Calm Warm Header (No Blue Gradient) */}
-        <div className="px-6 pt-5 pb-4 border-b border-[#E7E5E0] flex items-start justify-between gap-3">
+        {/* Clean Logo-Matched Header */}
+        <div className="px-6 pt-5 pb-4 border-b border-[#E2E8F0] flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <img
               src="./icon.svg"
               alt="Gamot Ko"
-              className="w-11 h-11 rounded-xl border border-[#E7E5E0] shrink-0"
+              className="w-11 h-11 rounded-xl border border-[#E2E8F0] shrink-0"
             />
             <div>
               <h2
                 id="guide-modal-title"
-                className="text-lg font-bold text-[#1C1917] leading-tight"
+                className="text-lg font-bold text-[#0F172A] leading-tight"
               >
                 {lang === 'tl' ? 'Gabay sa Gamot Ko' : 'About Gamot Ko'}
               </h2>
-              <p className="text-xs text-[#57534E] mt-0.5">
+              <p className="text-xs text-[#475569] mt-0.5">
                 {lang === 'tl'
                   ? 'Offline na diksyonaryo ng gamot sa Pilipinas'
                   : 'Offline Philippine medicine dictionary'}
@@ -95,37 +95,37 @@ export default function OnboardingModal({ lang, onToggleLang, onFinish }) {
             <button
               type="button"
               onClick={onToggleLang}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F7F6F2] hover:bg-[#ECEAE4] text-xs font-medium text-[#1C1917] border border-[#E7E5E0] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F5F8FC] hover:bg-[#E0F2FE]/70 text-xs font-medium text-[#0F172A] border border-[#E2E8F0] transition-colors cursor-pointer"
             >
-              <Languages className="w-3.5 h-3.5 text-[#0F5C52]" />
+              <Languages className="w-3.5 h-3.5 text-[#0284C7]" />
               <span>{lang === 'en' ? 'Taglish' : 'EN'}</span>
             </button>
             <button
               type="button"
               onClick={onFinish}
               aria-label={lang === 'tl' ? 'Isara' : 'Close'}
-              className="p-1.5 rounded-lg text-[#57534E] hover:text-[#1C1917] hover:bg-[#F7F6F2] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F8FC] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* 4 Key Features with Cohesive Muted Teal Icons */}
+        {/* 4 Key Features with Cohesive Logo-Blue Icons */}
         <div className="p-6 space-y-5">
           <div className="space-y-4">
             {features.map((item) => {
               const Icon = item.icon;
               return (
                 <div key={item.title} className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#E6F4F1] text-[#0F5C52] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#E0F2FE] text-[#1E40AF] flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#1C1917]">
+                    <h3 className="text-sm font-semibold text-[#0F172A]">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed mt-0.5 font-normal">
+                    <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mt-0.5 font-normal">
                       {item.desc}
                     </p>
                   </div>
@@ -137,12 +137,12 @@ export default function OnboardingModal({ lang, onToggleLang, onFinish }) {
           <button
             type="button"
             onClick={onFinish}
-            className="w-full py-2.5 rounded-xl bg-[#0F5C52] hover:bg-[#0B463E] text-white text-sm font-medium transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-sm font-medium transition-colors cursor-pointer"
           >
             {lang === 'tl' ? 'Magsimula' : 'Continue to Gamot Ko'}
           </button>
 
-          <p className="text-xs text-center text-[#57534E] leading-relaxed">
+          <p className="text-xs text-center text-[#475569] leading-relaxed">
             {lang === 'tl'
               ? 'Gabay lamang — hindi kapalit ng payo ng doktor o parmasyutiko.'
               : 'For reference only — not medical advice. Always consult a doctor or pharmacist.'}

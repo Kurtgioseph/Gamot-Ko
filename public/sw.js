@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gamot-ko-offline-v12';
+const CACHE_NAME = 'gamot-ko-offline-v13';
 
 // Core files + all 75 local medicine photos pre-cached for 100% offline use
 const PRECACHE_URLS = [

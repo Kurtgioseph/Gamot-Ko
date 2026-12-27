@@ -61,7 +61,7 @@ export default function CabinetSummary({ savedMedicines, alerts, lang }) {
                   />
                   <span>{alert.title[lang]}</span>
                 </div>
-                <p className="text-[#57534E] font-normal">
+                <p className="text-[#475569] font-normal">
                   {alert.message[lang]}
                 </p>
               </div>
@@ -69,17 +69,17 @@ export default function CabinetSummary({ savedMedicines, alerts, lang }) {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl bg-[#E6F4F1]/80 border border-[#0F5C52]/20 p-4 sm:p-5 flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-white text-[#0F5C52] border border-[#0F5C52]/15 flex items-center justify-center shrink-0">
+        <div className="rounded-2xl bg-[#E0F2FE]/70 border border-[#0284C7]/20 p-4 sm:p-5 flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-white text-[#1E40AF] border border-[#0284C7]/20 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-sm font-semibold text-[#0F5C52]">
+            <h2 className="text-sm font-semibold text-[#1E40AF]">
               {lang === 'tl'
                 ? 'Walang nakitang doble o conflict'
                 : 'No duplicate-ingredient conflicts detected'}
             </h2>
-            <p className="text-sm text-[#57534E] leading-relaxed font-normal">
+            <p className="text-sm text-[#475569] leading-relaxed font-normal">
               {lang === 'tl'
                 ? 'Sinuri offline ang mga naka-save mong gamot. Magpakonsulta pa rin sa doktor o parmasyutiko.'
                 : 'Checked offline across your saved medicines. Always verify with a doctor or pharmacist.'}
@@ -88,10 +88,10 @@ export default function CabinetSummary({ savedMedicines, alerts, lang }) {
         </div>
       )}
 
-      {/* 2. Pharmacy Budget Calculator (Warm Clean Card — No Blue Gradient) */}
-      <div className="rounded-2xl bg-white border border-[#E7E5E0] p-4 sm:p-5 flex flex-col justify-between space-y-4">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#1C1917]">
-          <span className="w-8 h-8 rounded-lg bg-[#E6F4F1] text-[#0F5C52] flex items-center justify-center shrink-0">
+      {/* 2. Pharmacy Budget Calculator (Clean Logo-Matched Card) */}
+      <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 sm:p-5 flex flex-col justify-between space-y-4">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+          <span className="w-8 h-8 rounded-lg bg-[#E0F2FE] text-[#1E40AF] flex items-center justify-center shrink-0">
             <Wallet className="w-4 h-4" />
           </span>
           <span>
@@ -103,25 +103,25 @@ export default function CabinetSummary({ savedMedicines, alerts, lang }) {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <div className="text-xs font-medium text-[#0F5C52]">
+            <div className="text-xs font-medium text-[#1E40AF]">
               {lang === 'tl' ? 'Total (Generiko)' : 'Generic Total'}
             </div>
-            <div className="text-xl font-bold text-[#0F5C52] tabular-nums mt-0.5">
+            <div className="text-xl font-bold text-[#1E40AF] tabular-nums mt-0.5">
               {formatPeso(totalGenericMin)}–{formatPeso(totalGenericMax)}
             </div>
           </div>
 
-          <div className="pl-4 border-l border-[#E7E5E0]">
-            <div className="text-xs font-medium text-[#57534E]">
+          <div className="pl-4 border-l border-[#E2E8F0]">
+            <div className="text-xs font-medium text-[#475569]">
               {lang === 'tl' ? 'Total (Branded)' : 'Branded Total'}
             </div>
-            <div className="text-xl font-bold text-[#1C1917] tabular-nums mt-0.5">
+            <div className="text-xl font-bold text-[#0F172A] tabular-nums mt-0.5">
               {formatPeso(totalBrandedMin)}–{formatPeso(totalBrandedMax)}
             </div>
           </div>
         </div>
 
-        <p className="text-xs text-[#57534E]">
+        <p className="text-xs text-[#475569]">
           {lang === 'tl'
             ? `Base sa 1 yunit bawat naka-save na gamot (${savedMedicines.length} item). Tinatayang presyo lamang.`
             : `Based on 1 unit per saved medicine (${savedMedicines.length} items). Estimated prices only.`}

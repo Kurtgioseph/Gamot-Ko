@@ -7,15 +7,21 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import './index.css';
 import App from './App.jsx';
 
-// Register Service Worker for 100% offline PWA functionality
+// Register Service Worker only in production so `npm run dev` never serves stale cached UI
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register('./sw.js')
-      .catch((err) => {
-        console.warn('Service worker registration skipped:', err);
-      });
-  });
+  if (import.meta.env.PROD) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js')
+        .catch((err) => {
+          console.warn('Service worker registration skipped:', err);
+        });
+    });
+  } else {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      registrations.forEach((reg) => reg.unregister());
+    });
+  }
 }
 
 createRoot(document.getElementById('root')).render(

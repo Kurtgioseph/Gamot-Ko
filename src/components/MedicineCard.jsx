@@ -26,7 +26,7 @@ export default function MedicineCard({
           onSelect(medicine);
         }
       }}
-      className="group flex flex-col h-full bg-white rounded-2xl border border-[#E7E5E0] hover:border-[#0F5C52]/40 hover:shadow-[0_4px_16px_rgba(28,25,23,0.06)] active:scale-[0.995] transition-all p-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0F5C52]/30"
+      className="group flex flex-col h-full bg-white rounded-2xl border border-[#E2E8F0] hover:border-[#0284C7]/50 hover:shadow-[0_4px_16px_rgba(30,64,175,0.08)] active:scale-[0.995] transition-all p-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1E40AF]/30"
     >
       {/* Top Row: Thumbnail + Core Info */}
       <div className="flex gap-3.5 items-start flex-1">
@@ -39,7 +39,7 @@ export default function MedicineCard({
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium ${
                 isRx
                   ? 'bg-rose-50 text-rose-700 border border-rose-200/80'
-                  : 'bg-[#E6F4F1] text-[#0F5C52] border border-[#0F5C52]/15'
+                  : 'bg-[#E0F2FE] text-[#1E40AF] border border-[#0284C7]/20'
               }`}
             >
               {isRx ? (
@@ -73,8 +73,8 @@ export default function MedicineCard({
               aria-pressed={isSaved}
               className={`w-8 h-8 -mt-1 -mr-1.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                 isSaved
-                  ? 'text-[#0F5C52] bg-[#E6F4F1]'
-                  : 'text-[#78716C] hover:text-[#0F5C52] hover:bg-[#F7F6F2]'
+                  ? 'text-[#1E40AF] bg-[#E0F2FE]'
+                  : 'text-[#64748B] hover:text-[#1E40AF] hover:bg-[#F5F8FC]'
               }`}
             >
               <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -82,41 +82,41 @@ export default function MedicineCard({
           </div>
 
           {/* Generic Name */}
-          <h3 className="text-base font-semibold text-[#1C1917] leading-snug mt-1.5 truncate group-hover:text-[#0F5C52] transition-colors">
+          <h3 className="text-base font-semibold text-[#0F172A] leading-snug mt-1.5 truncate group-hover:text-[#1E40AF] transition-colors">
             {medicine.genericName}
           </h3>
 
           {/* Common Brands + Strength */}
-          <p className="text-xs text-[#57534E] truncate mt-0.5">
-            <span className="font-medium text-[#1C1917]">
+          <p className="text-xs text-[#475569] truncate mt-0.5">
+            <span className="font-medium text-[#0284C7]">
               {medicine.brandNames.slice(0, 2).join(', ')}
             </span>
-            <span className="mx-1.5 text-[#A8A29E]">·</span>
+            <span className="mx-1.5 text-[#94A3B8]">·</span>
             <span>{medicine.strength}</span>
           </p>
 
           {/* 1-Line Purpose */}
-          <p className="text-sm text-[#57534E] mt-2 line-clamp-1 leading-snug font-normal">
+          <p className="text-sm text-[#475569] mt-2 line-clamp-1 leading-snug font-normal">
             {medicine.purpose[lang]}
           </p>
         </div>
       </div>
 
       {/* Clean Inline Price Comparison Footer */}
-      <div className="mt-3.5 pt-3 border-t border-[#E7E5E0]/80 flex items-center flex-wrap gap-x-2.5 gap-y-1 text-xs sm:text-sm tabular-nums">
-        <span className="text-[#57534E]">
+      <div className="mt-3.5 pt-3 border-t border-[#E2E8F0]/80 flex items-center flex-wrap gap-x-2.5 gap-y-1 text-xs sm:text-sm tabular-nums">
+        <span className="text-[#475569]">
           {lang === 'tl' ? 'Generiko' : 'Generic'}{' '}
-          <strong className="font-semibold text-[#0F5C52]">
+          <strong className="font-semibold text-[#1E40AF]">
             {formatPeso(medicine.prices.generic.min)}–
             {formatPeso(medicine.prices.generic.max)}
           </strong>
         </span>
-        <span className="text-[#A8A29E]" aria-hidden="true">
+        <span className="text-[#94A3B8]" aria-hidden="true">
           ·
         </span>
-        <span className="text-[#57534E]">
+        <span className="text-[#475569]">
           {lang === 'tl' ? 'Branded' : 'Branded'}{' '}
-          <strong className="font-semibold text-[#1C1917]">
+          <strong className="font-semibold text-[#0F172A]">
             {formatPeso(medicine.prices.branded.min)}–
             {formatPeso(medicine.prices.branded.max)}
           </strong>
