@@ -209,26 +209,29 @@ export default function App() {
       <header className="sticky top-0 z-30 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2E8F0] shadow-[0_2px_10px_rgba(30,64,175,0.04)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Primary Top Bar */}
-          <div className="h-14 flex items-center justify-between gap-3">
+          <div className="h-14 flex items-center justify-between gap-2">
             {/* Brand + Desktop Nav */}
-            <div className="flex items-center gap-5 min-w-0">
+            <div className="flex items-center gap-4 min-w-0 overflow-hidden">
               <button
                 type="button"
                 onClick={resetFilters}
-                className="flex items-center gap-2.5 text-left cursor-pointer focus:outline-none shrink-0"
+                className="flex items-center gap-2 text-left cursor-pointer focus:outline-none min-w-0"
               >
                 <img
                   src="./icon.svg"
                   alt="Gamot Ko"
                   className="w-8 h-8 rounded-lg border border-[#E2E8F0] shrink-0"
                 />
-                <div className="flex items-center gap-2">
-                  <span className="text-base sm:text-lg font-bold tracking-tight text-[#0F172A]">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span className="text-[15px] sm:text-lg font-bold tracking-tight text-[#0F172A] whitespace-nowrap">
                     Gamot Ko
                   </span>
                   {!isOnline && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#1E40AF] text-xs font-medium">
-                      <WifiOff className="w-3.5 h-3.5" />
+                    <span
+                      title="Offline"
+                      className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#1E40AF] text-[11px] sm:text-xs font-medium shrink-0 whitespace-nowrap"
+                    >
+                      <WifiOff className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                       <span>Offline</span>
                     </span>
                   )}
@@ -279,15 +282,18 @@ export default function App() {
             </div>
 
             {/* Right Utility Controls */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowGuide(true)}
                 aria-label={lang === 'tl' ? 'Buksan ang Gabay' : 'Open Guide'}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F8FC] transition-colors cursor-pointer"
+                title={lang === 'tl' ? 'Gabay' : 'Guide'}
+                className="inline-flex items-center gap-1.5 p-2 sm:px-2.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F5F8FC] transition-colors cursor-pointer"
               >
-                <HelpCircle className="w-4 h-4" />
-                <span>{lang === 'tl' ? 'Gabay' : 'Guide'}</span>
+                <HelpCircle className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">
+                  {lang === 'tl' ? 'Gabay' : 'Guide'}
+                </span>
               </button>
 
               <button
@@ -296,9 +302,9 @@ export default function App() {
                 aria-label={
                   lang === 'en' ? 'Switch to Taglish' : 'Switch to English'
                 }
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#F5F8FC] hover:bg-[#E0F2FE]/70 text-[#0F172A] border border-[#E2E8F0] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#F5F8FC] hover:bg-[#E0F2FE]/70 text-[#0F172A] border border-[#E2E8F0] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Languages className="w-4 h-4 text-[#0284C7]" />
+                <Languages className="w-4 h-4 text-[#0284C7] shrink-0" />
                 <span>{lang === 'en' ? 'Taglish' : 'EN'}</span>
               </button>
 
