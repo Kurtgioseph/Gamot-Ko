@@ -105,15 +105,25 @@ export default function App() {
 
   const toggleLang = () => setLang((prev) => (prev === 'en' ? 'tl' : 'en'));
 
+  const handleTabChange = (tabId) => {
+    const isSameTab = activeTab === tabId;
+    setActiveTab(tabId);
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: isSameTab ? 'smooth' : 'instant',
+    });
+  };
+
   const handleQuickSymptomSelect = (query) => {
     const isSame = searchQuery.trim().toLowerCase() === query.toLowerCase();
     setSearchQuery(isSame ? '' : query);
-    if (activeTab === 'saved') setActiveTab('all');
+    if (activeTab === 'saved') handleTabChange('all');
   };
 
   const resetFilters = () => {
     setSearchQuery('');
-    setActiveTab('all');
+    handleTabChange('all');
   };
 
   const savedMedicines = useMemo(
@@ -251,7 +261,7 @@ export default function App() {
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setActiveTab(item.id)}
+                      onClick={() => handleTabChange(item.id)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                         active
                           ? item.desktopActive
@@ -480,7 +490,7 @@ export default function App() {
             </p>
             <button
               type="button"
-              onClick={() => setActiveTab('all')}
+              onClick={() => handleTabChange('all')}
               className="mt-5 px-5 py-2.5 rounded-xl bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-sm font-medium transition-colors cursor-pointer"
             >
               {lang === 'tl' ? 'Maghanap ng Gamot' : 'Browse Medicines'}
@@ -534,7 +544,7 @@ export default function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => handleTabChange(item.id)}
                 className={`relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? item.mobileActive

@@ -54,7 +54,7 @@ function injectSwManifestPlugin() {
         .update(JSON.stringify(appShell))
         .digest('hex')
         .slice(0, 8);
-      const cacheName = `gamot-ko-offline-v14-${hash}`;
+      const cacheName = `gamot-ko-offline-v15-${hash}`;
 
       let sw = fs.readFileSync(swPath, 'utf8');
       sw = sw.replace("'__CACHE_NAME__'", JSON.stringify(cacheName));
